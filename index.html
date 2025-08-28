@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JM Andaimes</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 0 auto;
+            flex: 1;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .content {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        
+        .calculator {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .calculator h2 {
+            color: #128C7E;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .accessories {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            border: 1px solid #eee;
+        }
+        
+        .accessory-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .accessory-item label {
+            flex: 1;
+            font-weight: normal;
+        }
+        
+        .accessory-item input {
+            width: 60px;
+            text-align: center;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #128C7E 0%, #0a5c52 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f2f5;
+            border-radius: 6px;
+            border-left: 4px solid #25D366;
+        }
+        
+        .result h3 {
+            color: #128C7E;
+            margin-bottom: 10px;
+        }
+        
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .result-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #128C7E;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        #budget-preview {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            width: 600px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        
+        .budget-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #128C7E;
+            padding-bottom: 15px;
+        }
+        
+        .budget-header h2 {
+            color: #128C7E;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .budget-details {
+            margin-bottom: 25px;
+        }
+        
+        .budget-details .detail-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .budget-total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #128C7E;
+            text-align: center;
+            padding: 15px;
+            background: #f0f2f5;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .budget-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        
+        .budget-accessories {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .budget-accessories h4 {
+            color: #128C7E;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .budget-accessory-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            background-color: #128C7E;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 0 12px 12px;
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        footer p:not(:first-child) {
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JM Andaimes</h1>
+            <p>Calculadora de Orçamentos</p>
+        </div>
+        
+        <div class="content">
+            <div class="calculator">
+                <h2>Calculadora de Orçamento</h2>
+                
+                <div class="form-group">
+                    <label for="meters">Quantidade de metros de andaime:</label>
+                    <input type="number" id="meters" min="2" max="20" value="10">
+                </div>
+                
+                <div class="form-group">
+                    <label for="period">Período de locação:</label>
+                    <select id="period">
+                        <option value="7">7 dias</option>
+                        <option value="15">15 dias</option>
+                        <option value="21">21 dias</option>
+                        <option value="30">30 dias</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="freight">Frete:</label>
+                    <select id="freight">
+                        <option value="0">Sem frete</option>
+                        <option value="60">São José dos Campos - R$ 60,00</option>
+                        <option value="50">Santa Branca - R$ 50,00</option>
+                        <option value="100">Igaratá - R$ 100,00</option>
+                        <option value="100">Guararema - R$ 100,00</option>
+                    </select>
+                </div>
+                
+                <div class="accessories">
+                    <h3>Acessórios</h3>
+                    
+                    <div class="accessory-item">
+                        <label for="wheels">Rodas (R$ 60,00 cada):</label>
+                        <input type="number" id="wheels" min="0" value="0">
+                    </div>
+                    
+                    <div class="accessory-item">
+                        <label for="platforms">Plataformas (R$ 25,00 cada):</label>
+                        <input type="number" id="platforms" min="0" value="0">
+                    </div>
+                    
+                    <div class="accessory-item">
+                        <label for="sapatas">Sapatas Ajustáveis (R$ 15,00 cada):</label>
+                        <input type="number" id="sapatas" min="0" value="0">
+                    </div>
+                    
+                    <div class="accessory-item">
+                        <label for="guarda_corpo">Guarda Corpo (R$ 50,00 o conjunto):</label>
+                        <input type="number" id="guarda_corpo" min="0" value="0">
+                    </div>
+                    
+                    <div class="accessory-item">
+                        <label for="escada">Escada Marinheiro (R$ 10,00 cada):</label>
+                        <input type="number" id="escada" min="0" value="0">
+                    </div>
+                </div>
+                
+                <button class="calculate-btn" onclick="calculatePrice()">Calcular Orçamento</button>
+                <button class="download-btn" onclick="downloadBudget()">Baixar Orçamento</button>
+                
+                <div class="result" id="result">
+                    <h3>Detalhes do Orçamento</h3>
+                    <div class="result-line">
+                        <span>Número do Orçamento:</span>
+                        <span id="result-budget-number">-</span>
+                    </div>
+                    <div class="result-line">
+                        <span>Metros de andaime:</span>
+                        <span id="result-meters">-</span>
+                    </div>
+                    <div class="result-line">
+                        <span>Período:</span>
+                        <span id="result-period">-</span>
+                    </div>
+                    <div class="result-line">
+                        <span>Valor do andaime:</span>
+                        <span id="result-andaim">R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-wheels-line">
+                        <span>Rodas:</span>
+                        <span id="result-wheels">0 unidade(s) - R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-platforms-line">
+                        <span>Plataformas:</span>
+                        <span id="result-platforms">0 unidade(s) - R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-sapatas-line">
+                        <span>Sapatas Ajustáveis:</span>
+                        <span id="result-sapatas">0 unidade(s) - R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-guarda_corpo-line">
+                        <span>Guarda Corpo:</span>
+                        <span id="result-guarda_corpo">0 conjunto(s) - R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-escada-line">
+                        <span>Escada Marinheiro:</span>
+                        <span id="result-escada">0 unidade(s) - R$ 0,00</span>
+                    </div>
+                    <div class="result-line" id="result-freight-line">
+                        <span>Frete:</span>
+                        <span id="result-freight">R$ 0,00</span>
+                    </div>
+                    <div class="result-total">
+                        <span>TOTAL:</span>
+                        <span id="result-total">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>JM Andaimes &copy; 2025 - Feito por Gabriel</p>
+        <p>Avenida São Jorge, 537 - Cidade Salvador, Jacareí - SP</p>
+    </footer>
+
+    <!-- Preview do orçamento (oculto) -->
+    <div id="budget-preview">
+        <div class="budget-header">
+            <h2>JM Andaimes</h2>
+            <p>Avenida São Jorge, 537 - Cidade Salvador, Jacareí - SP</p>
+            <p>WhatsApp: (12) 98804-9221 • Telefone: (12) 3961-3479</p>
+        </div>
+        
+        <div class="budget-details">
+            <h3>ORÇAMENTO #<span id="budget-number"></span></h3>
+            <div class="detail-line">
+                <span>Data:</span>
+                <span id="budget-date"></span>
+            </div>
+            <div class="detail-line">
+                <span>Metros de Andaime:</span>
+                <span id="budget-meters"></span>
+            </div>
+            <div class="detail-line">
+                <span>Período de Locação:</span>
+                <span id="budget-period"></span>
+            </div>
+        </div>
+        
+        <div class="budget-accessories" id="budget-accessories-container">
+            <h4>Acessórios</h4>
+            <div id="budget-accessories-list">
+                <!-- Acessórios serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+        
+        <div class="budget-total">
+            TOTAL: <span id="budget-total-value">R$ 0,00</span>
+        </div>
+        
+        <div class="budget-footer">
+            <p>Este orçamento tem validade de 7 dias a partir da data de emissão.</p>
+            <p>Agradecemos pela preferência!</p>
+        </div>
+    </div>
+
+    <script>
+        // Tabela de preços para 2 a 10 metros (valores originais)
+        const priceTableBelow10 = {
+            2: {7: 110, 15: 140, 21: 170, 30: 200},
+            3: {7: 110, 15: 140, 21: 170, 30: 200},
+            4: {7: 115, 15: 145, 21: 175, 30: 205},
+            5: {7: 120, 15: 150, 21: 180, 30: 210},
+            6: {7: 130, 15: 160, 21: 190, 30: 220},
+            7: {7: 135, 15: 165, 21: 195, 30: 225},
+            8: {7: 140, 15: 170, 21: 200, 30: 230},
+            9: {7: 150, 15: 180, 21: 210, 30: 240},
+            10: {7: 160, 15: 190, 21: 220, 30: 250}
+        };
+        
+        // Tabela de preços para 10 a 20 metros (valores novos)
+        const priceTableAbove10 = {
+            10: {7: 160, 15: 190, 21: 220, 30: 250},
+            11: {7: 180, 15: 205, 21: 240, 30: 275},
+            12: {7: 190, 15: 215, 21: 250, 30: 285},
+            13: {7: 200, 15: 225, 21: 260, 30: 295},
+            14: {7: 210, 15: 235, 21: 270, 30: 305},
+            15: {7: 220, 15: 255, 21: 290, 30: 330},
+            16: {7: 230, 15: 275, 21: 310, 30: 350},
+            17: {7: 240, 15: 285, 21: 330, 30: 375},
+            18: {7: 250, 15: 305, 21: 350, 30: 395},
+            19: {7: 260, 15: 320, 21: 365, 30: 415},
+            20: {7: 270, 15: 340, 21: 390, 30: 440}
+        };
+        
+        // Preços dos acessórios
+        const WHEEL_PRICE = 60;
+        const PLATFORM_PRICE = 25;
+        const SAPATA_PRICE = 15;
+        const GUARDA_CORPO_PRICE = 50;
+        const ESCADA_PRICE = 10;
+        
+        // Variáveis globais para armazenar os valores atuais
+        let currentMeters = 10;
+        let currentPeriod = 7;
+        let currentTotal = 0;
+        let currentBudgetNumber = 700; // Iniciando a contagem em 700
+        let currentAccessories = [];
+        
+        // Carregar número do último orçamento do localStorage
+        function loadLastBudgetNumber() {
+            const lastNumber = localStorage.getItem('lastBudgetNumber');
+            if (lastNumber) {
+                currentBudgetNumber = parseInt(lastNumber) + 1;
+            } else {
+                currentBudgetNumber = 700; // Iniciando a contagem em 700
+            }
+        }
+        
+        // Salvar número do último orçamento no localStorage
+        function saveBudgetNumber() {
+            localStorage.setItem('lastBudgetNumber', currentBudgetNumber.toString());
+        }
+        
+        // Função para calcular o preço
+        function calculatePrice() {
+            const meters = parseInt(document.getElementById('meters').value) || 0;
+            const period = parseInt(document.getElementById('period').value) || 0;
+            const wheels = parseInt(document.getElementById('wheels').value) || 0;
+            const platforms = parseInt(document.getElementById('platforms').value) || 0;
+            const sapatas = parseInt(document.getElementById('sapatas').value) || 0;
+            const guarda_corpo = parseInt(document.getElementById('guarda_corpo').value) || 0;
+            const escada = parseInt(document.getElementById('escada').value) || 0;
+            const freight = parseInt(document.getElementById('freight').value) || 0;
+            
+            if (meters < 2 || meters > 20) {
+                alert("A quantidade deve ser entre 2 e 20 metros.");
+                return;
+            }
+            
+            // Calcular valor do andaime
+            let andaimValue;
+            if (meters <= 10) {
+                andaimValue = priceTableBelow10[meters][period];
+            } else {
+                andaimValue = priceTableAbove10[meters][period];
+            }
+            
+            // Calcular valores dos acessórios
+            const wheelsValue = wheels * WHEEL_PRICE;
+            const platformsValue = platforms * PLATFORM_PRICE;
+            const sapatasValue = sapatas * SAPATA_PRICE;
+            const guardaCorpoValue = guarda_corpo * GUARDA_CORPO_PRICE;
+            const escadaValue = escada * ESCADA_PRICE;
+            
+            const totalValue = andaimValue + wheelsValue + platformsValue + 
+                              sapatasValue + guardaCorpoValue + escadaValue + freight;
+            
+            // Armazenar valores atuais
+            currentMeters = meters;
+            currentPeriod = period;
+            currentTotal = totalValue;
+            
+            // Preparar lista de acessórios para o orçamento
+            currentAccessories = [];
+            if (wheels > 0) currentAccessories.push({name: "Rodas", quantity: wheels});
+            if (platforms > 0) currentAccessories.push({name: "Plataformas", quantity: platforms});
+            if (sapatas > 0) currentAccessories.push({name: "Sapatas Ajustáveis", quantity: sapatas});
+            if (guarda_corpo > 0) currentAccessories.push({name: "Guarda Corpo", quantity: guarda_corpo});
+            if (escada > 0) currentAccessories.push({name: "Escada Marinheiro", quantity: escada});
+            if (freight > 0) currentAccessories.push({name: "Frete", quantity: 1});
+            
+            // Exibir resultados
+            document.getElementById('result-budget-number').textContent = currentBudgetNumber;
+            document.getElementById('result-meters').textContent = meters + " metro(s)";
+            document.getElementById('result-period').textContent = period + " dia(s)";
+            document.getElementById('result-andaim').textContent = "R$ " + andaimValue.toFixed(2);
+            
+            // Mostrar apenas os itens com valor maior que zero
+            document.getElementById('result-wheels-line').classList.toggle('hidden', wheels === 0);
+            document.getElementById('result-wheels').textContent = wheels + " unidade(s) - R$ " + wheelsValue.toFixed(2);
+            
+            document.getElementById('result-platforms-line').classList.toggle('hidden', platforms === 0);
+            document.getElementById('result-platforms').textContent = platforms + " unidade(s) - R$ " + platformsValue.toFixed(2);
+            
+            document.getElementById('result-sapatas-line').classList.toggle('hidden', sapatas === 0);
+            document.getElementById('result-sapatas').textContent = sapatas + " unidade(s) - R$ " + sapatasValue.toFixed(2);
+            
+            document.getElementById('result-guarda_corpo-line').classList.toggle('hidden', guarda_corpo === 0);
+            document.getElementById('result-guarda_corpo').textContent = guarda_corpo + " conjunto(s) - R$ " + guardaCorpoValue.toFixed(2);
+            
+            document.getElementById('result-escada-line').classList.toggle('hidden', escada === 0);
+            document.getElementById('result-escada').textContent = escada + " unidade(s) - R$ " + escadaValue.toFixed(2);
+            
+            document.getElementById('result-freight-line').classList.toggle('hidden', freight === 0);
+            document.getElementById('result-freight').textContent = "R$ " + freight.toFixed(2);
+            
+            document.getElementById('result-total').textContent = "R$ " + totalValue.toFixed(2);
+            
+            // Mostrar o resultado
+            document.getElementById('result').style.display = 'block';
+        }
+        
+        // Função para baixar o orçamento
+        function downloadBudget() {
+            // Atualizar dados no preview do orçamento
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString('pt-BR');
+            
+            document.getElementById('budget-number').textContent = currentBudgetNumber;
+            document.getElementById('budget-date').textContent = formattedDate;
+            document.getElementById('budget-meters').textContent = currentMeters + " metros";
+            
+            // Converter o valor do período para texto
+            let periodText = "";
+            switch(currentPeriod) {
+                case 7: periodText = "7 dias"; break;
+                case 15: periodText = "15 dias"; break;
+                case 21: periodText = "21 dias"; break;
+                case 30: periodText = "30 dias"; break;
+            }
+            
+            document.getElementById('budget-period').textContent = periodText;
+            document.getElementById('budget-total-value').textContent = "R$ " + currentTotal.toFixed(2);
+            
+            // Atualizar lista de acessórios no preview (apenas nomes e quantidades)
+            const accessoriesList = document.getElementById('budget-accessories-list');
+            accessoriesList.innerHTML = '';
+            
+            if (currentAccessories.length > 0) {
+                currentAccessories.forEach(accessory => {
+                    const item = document.createElement('div');
+                    item.className = 'budget-accessory-item';
+                    item.innerHTML = `<span>${accessory.name}:</span><span>${accessory.quantity} un</span>`;
+                    accessoriesList.appendChild(item);
+                });
+                document.getElementById('budget-accessories-container').style.display = 'block';
+            } else {
+                document.getElementById('budget-accessories-container').style.display = 'none';
+            }
+            
+            // Usar html2canvas para converter a div em imagem
+            html2canvas(document.getElementById('budget-preview')).then(function(canvas) {
+                // Criar um link para download
+                const link = document.createElement('a');
+                link.download = `orcamento-${currentBudgetNumber}-jm-andaimes.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Incrementar número do orçamento e salvar
+                currentBudgetNumber++;
+                saveBudgetNumber();
+                
+                // Atualizar o número do orçamento na interface
+                document.getElementById('result-budget-number').textContent = currentBudgetNumber;
+            });
+        }
+        
+        // Calcular automaticamente ao carregar a página
+        window.onload = function() {
+            loadLastBudgetNumber();
+            calculatePrice();
+        };
+        
+        // Calcular automaticamente ao alterar valores
+        document.getElementById('meters').addEventListener('input', calculatePrice);
+        document.getElementById('period').addEventListener('change', calculatePrice);
+        document.getElementById('freight').addEventListener('change', calculatePrice);
+        document.getElementById('wheels').addEventListener('input', calculatePrice);
+        document.getElementById('platforms').addEventListener('input', calculatePrice);
+        document.getElementById('sapatas').addEventListener('input', calculatePrice);
+        document.getElementById('guarda_corpo').addEventListener('input', calculatePrice);
+        document.getElementById('escada').addEventListener('input', calculatePrice);
+    </script>
+</body>
+</html>
